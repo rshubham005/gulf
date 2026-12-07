@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Gulf Technical</title>
+<meta name="claude:search" content="A bilingual English and Arabic demo website for a Jeddah government services and PRO office, with separate pages for Iqama, visas, business, government and documentation services. Visitors search services and contact the office by WhatsApp or phone. Navy, white and gold corporate design with a video hero, image page banners, scroll animations and an Arabic right-to-left mode, like a business setup or typing centre website.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, reassuring, alive; a trusted Jeddah office, never a government portal.
+   IDEA: a brass-plated office directory: every page opens on a scene from the client's own film, then lists its services on clean paper.
+   PICTURE: hero video loop (documents, laptop, Corniche, fountain); each page opens on a still from the same film.
+   COLOUR+TYPE: navy #0B2A5B bands alternate with white and ivory; gold #C9A24A on navy, dark gold #8A6A1F on light; WhatsApp green glows. Montserrat + Inter, IBM Plex Sans Arabic.
+   LAYOUT: utility bar, sticky header, hash pages (home, about, 5 service pages, contact), shared footer; mobile bottom bar. */
+:root{color-scheme:light;--navy:#0B2A5B;--navy2:#071C3D;--navy7:#1A4486;--gold:#C9A24A;--gold3:#E6CF8F;--gold7:#8A6A1F;--palm:#1F7A4D;--wa:#25D366;--wad:#128C7E;
+--bg:#fff;--ivory:#FAF7F0;--mist:#F3F5F9;--line:#E3E7EF;--ink:#1A2233;--mute:#566176;--h:#0B2A5B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.8}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;color:var(--h);line-height:1.12;margin:0;text-wrap:balance}
+html[lang=ar] :is(h1,h2,h3,h4){font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.4}
+html[lang=en] .ar,html[lang=ar] .en{display:none!important}
+a{color:inherit}.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.light{background:#fff}.ivory{background:var(--ivory)}.dark{background:var(--navy);color:#fff}.dark h2,.dark h3{color:#fff}.dark .kick{color:var(--gold3)}.dark .sec-h p{color:#C8D1E0}
+.sec-h{max-width:720px;margin-bottom:36px}.sec-h p{color:var(--mute);margin:12px 0 0;font-size:17px}
+.kick{color:var(--gold7);font-weight:700;font-size:14px;margin-bottom:10px;display:inline-flex;align-items:center;gap:10px}.kick::before{content:"";width:28px;height:2px;background:currentColor}
+h2{font-size:clamp(28px,3.6vw,42px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mq .tr{flex-wrap:wrap;width:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<style>
+/* buttons: lift, shine sweep, WhatsApp glow */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:10px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s,border-color .25s}
+.btn svg{width:21px;height:21px;flex:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-3px)}.btn:hover::after{left:120%}.btn:active{transform:translateY(0)}
+.b-wa{background:var(--wa);color:#04361d;border-color:#fff;box-shadow:0 0 0 0 rgba(37,211,102,.6),0 10px 24px rgba(0,0,0,.25);animation:glow 2.4s infinite}
+.b-wa:hover{background:#2ee673;box-shadow:0 14px 34px rgba(37,211,102,.45)}
+.light .b-wa,.ivory .b-wa{border-color:var(--wa)}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(37,211,102,.65),0 10px 24px rgba(0,0,0,.25)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0),0 10px 24px rgba(0,0,0,.25)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 10px 24px rgba(0,0,0,.25)}}
+.b-gold{border-color:var(--gold);color:#fff;background:rgba(255,255,255,.06)}.b-gold:hover{background:var(--gold);color:var(--navy2)}
+.b-navy{background:var(--navy);color:#fff;border-color:var(--navy)}.b-navy:hover{background:var(--navy7);box-shadow:0 12px 26px rgba(11,42,91,.3)}
+.b-line{border-color:var(--navy);color:var(--navy)}.b-line:hover{background:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+
+<style>
+.util{background:var(--navy2);color:#C8D1E0;font-size:14px;padding:7px max(5vw,16px)}
+.util .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.util a{text-decoration:none;transition:color .2s}.util a:hover{color:var(--gold3)}.util .sp{flex:1}
+.lang{display:flex;border:1px solid #3a5482;border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:#C8D1E0;font:inherit;font-size:14px;padding:4px 12px;cursor:pointer;min-height:32px;transition:background .2s}
+.lang button:hover{background:#163463}.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy2);font-weight:700}
+@media(max-width:700px){.util .hide-s{display:none}}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.sc{box-shadow:0 8px 24px rgba(11,42,91,.1)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);transition:padding .3s}
+header.sc .wrap{padding-block:6px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:52px;width:auto;transition:height .3s}header.sc .brand img{height:42px}
+.brand b{display:block;font-family:Montserrat,sans-serif;color:var(--h);font-size:15px;line-height:1.2}
+.brand small{display:block;color:var(--gold7);font-size:13px;line-height:1.3}
+nav.main{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+nav.main a{position:relative;text-decoration:none;font-size:14px;font-weight:600;padding:10px 8px;color:var(--ink);transition:color .2s}
+nav.main a::after{content:"";position:absolute;inset-inline:8px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:center}
+nav.main a:hover,nav.main a.on{color:var(--gold7)}nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+.menu-t{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:8px;width:46px;height:46px;color:var(--h);cursor:pointer;font-size:20px}
+@media(max-width:1340px) and (min-width:1181px){.brand span{display:none}}
+@media(max-width:1180px){nav.main{display:none;position:absolute;inset-inline:0;top:100%;background:#fff;flex-direction:column;padding:8px 16px 16px;border-bottom:3px solid var(--gold);box-shadow:0 20px 30px rgba(0,0,0,.12)}nav.main.open{display:flex;animation:drop .3s}nav.main a{padding:12px}.menu-t{display:block}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+</style>
+<div class="util"><div class="wrap">
+  <a href="tel:+966546384816">📞 <span class="ltr">+966 54 638 4816</span></a>
+  <a class="hide-s" href="mailto:abdullahkumar966@gmail.com">abdullahkumar966@gmail.com</a>
+  <span class="hide-s"><span class="en">Arabic · English · Hindi · Urdu</span><span class="ar">العربية · الإنجليزية · الهندية · الأردية</span></span>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">English</button><button data-l="ar" aria-pressed="false">العربية</button></div>
+</div></div>
+<header id="hdr"><div class="wrap">
+  <a class="brand" href="#home"><img src="img/mark.jpg" alt="CGT logo"><span><b>CENTRAL GULF TECHNICAL</b><small>شركة الخليج المركزي التقنية</small></span></a>
+  <button class="menu-t" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main" id="nav">
+    <a href="#home"><span class="en">Home</span><span class="ar">الرئيسية</span></a>
+    <a href="#about"><span class="en">About Us</span><span class="ar">من نحن</span></a>
+    <a href="#iqama"><span class="en">Iqama &amp; Jawazat</span><span class="ar">الإقامة والجوازات</span></a>
+    <a href="#visa"><span class="en">Visa Services</span><span class="ar">خدمات التأشيرات</span></a>
+    <a href="#business"><span class="en">Business Services</span><span class="ar">خدمات الأعمال</span></a>
+    <a href="#government"><span class="en">Government Services</span><span class="ar">الخدمات الحكومية</span></a>
+    <a href="#documentation"><span class="en">Documentation</span><span class="ar">خدمات المستندات</span></a>
+    <a href="#contact"><span class="en">Contact Us</span><span class="ar">اتصل بنا</span></a>
+  </nav>
+</div></header>
+
+<style>
+.page{display:none}.page.on{display:block;animation:pg .5s ease-out}
+@keyframes pg{from{opacity:0}}
+.hero{position:relative;color:#fff;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center;background:var(--navy2)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(7,28,61,.94) 0%,rgba(11,42,91,.82) 45%,rgba(11,42,91,.35) 100%)}
+html[dir=rtl] .hero::before{background:linear-gradient(260deg,rgba(7,28,61,.94) 0%,rgba(11,42,91,.82) 45%,rgba(11,42,91,.35) 100%)}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;z-index:2;background:linear-gradient(90deg,#B8903A,#E6CF8F 45%,#C9A24A)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4vw,56px);align-items:center}
+.bism{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--gold3);font-size:18px;margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(30px,3.8vw,48px);line-height:1.1}
+html[lang=ar] .hero h1{line-height:1.4}
+.hero .sub{color:var(--gold3);font-weight:600;margin:18px 0 10px;font-size:17px}
+.hero p.lead{color:#DCE3EF;font-size:17px;max-width:600px;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.ent>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.ent>*:nth-child(2){animation-delay:.12s}.ent>*:nth-child(3){animation-delay:.24s}.ent>*:nth-child(4){animation-delay:.36s}.ent>*:nth-child(5){animation-delay:.48s}.ent>*:nth-child(6){animation-delay:.6s}.ent>*:nth-child(7){animation-delay:.72s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.search{margin-top:30px;max-width:600px;position:relative}
+.search input{width:100%;height:56px;border-radius:12px;border:1.5px solid rgba(230,207,143,.75);background:rgba(7,28,61,.55);backdrop-filter:blur(6px);color:#fff;font:inherit;font-size:16px;padding-inline:50px 16px;transition:border-color .2s,background .2s}
+.search input:focus{border-color:var(--gold3);background:rgba(7,28,61,.8);outline:none}
+.search input::placeholder{color:#B9C7DD}
+.search svg{position:absolute;inset-inline-start:17px;top:18px;width:20px;height:20px;color:var(--gold)}
+.res{display:none;position:absolute;inset-inline:0;top:62px;z-index:5;background:#fff;color:var(--ink);border-radius:12px;max-height:330px;overflow:auto;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.res.on{display:block;animation:drop .2s}.res a{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid #eef0f4;text-decoration:none;font-size:15px}
+.res a small{color:var(--gold7);white-space:nowrap}.res a:hover{background:var(--ivory)}.res p{margin:0;padding:14px 16px;color:var(--mute)}
+.trio{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:24px;color:var(--gold3);font-weight:700;font-size:14px;letter-spacing:.06em}
+.trio span+span::before{content:"|";margin-inline-end:18px;color:#5d78a5}
+.glass{background:rgba(7,28,61,.55);backdrop-filter:blur(10px);border:1px solid rgba(230,207,143,.35);border-radius:16px;padding:10px;animation:up 1s .5s both}
+.glass a{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:10px;text-decoration:none;transition:background .25s,transform .25s}
+.glass a:hover{background:rgba(201,162,74,.18);transform:translateX(4px)}html[dir=rtl] .glass a:hover{transform:translateX(-4px)}
+.glass .gi{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--gold);display:grid;place-items:center}
+.glass .gi svg{width:22px;height:22px;stroke:var(--gold3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glass b{display:block;font-size:15px}.glass small{color:#B9C7DD;font-size:13px}
+.glass .arw{margin-inline-start:auto;color:var(--gold)}html[dir=rtl] .arw{transform:scaleX(-1)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:0}}
+</style>
+<main>
+<section class="page" id="p-home">
+  <div class="hero band">
+    <img class="poster" src="img/jeddah.jpg" alt="">
+    <video id="hv" autoplay muted loop playsinline poster="img/jeddah.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <div class="ent">
+        <div class="bism">بسم الله الرحمن الرحيم</div>
+        <h1><span class="en">Your One-Stop Solution for Government, Business, Immigration, Visa and Administrative Services</span><span class="ar">وجهتكم المتكاملة للخدمات الحكومية والتجارية وخدمات الإقامة والتأشيرات والخدمات الإدارية</span></h1>
+        <div class="sub"><span class="en">Company Formation | Foreign Investment | Government Relations &amp; PRO Services</span><span class="ar">تأسيس الشركات | الاستثمار الأجنبي | العلاقات الحكومية وخدمات التعقيب</span></div>
+        <p class="lead"><span class="en">Saudi Arabia – Jeddah. Professional assistance for individuals, expatriates, families, businessmen, investors, companies and factories across the Kingdom.</span><span class="ar">المملكة العربية السعودية – جدة. خدمات مهنية للأفراد والمقيمين والعائلات ورجال الأعمال والمستثمرين والشركات والمصانع في جميع أنحاء المملكة.</span></p>
+        <div class="ctas">
+          <a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/966546384816"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span class="en">Contact on WhatsApp</span><span class="ar">تواصل عبر واتساب</span></a>
+          <a class="btn b-gold" href="tel:+966546384816"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-ph"/></svg><span class="en">Call</span><span class="ar">اتصال</span>&nbsp;<span class="ltr">+966 54 638 4816</span></a>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" aria-label="Search services" placeholder="Search services: iqama renewal, exit re-entry, family visit…">
+          <div class="res" id="res"></div>
+        </div>
+        <div class="trio"><span class="en">FAST</span><span class="ar">سرعة</span><span class="en">RELIABLE</span><span class="ar">موثوقية</span><span class="en">PROFESSIONAL</span><span class="ar">احترافية</span></div>
+      </div>
+      <nav class="glass" id="glass" aria-label="Service pages"></nav>
+    </div>
+  </div>
+
+  <style>
+  .vid{border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.35);background:#000;transition:transform .4s}.vid:hover{transform:scale(1.015)}
+  .vid video{display:block;width:100%;aspect-ratio:816/480}
+  .vidw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+  @media(max-width:860px){.vidw{grid-template-columns:1fr}}
+  .mq{background:var(--ivory);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;direction:ltr}
+  .mq .tr{display:flex;width:max-content;animation:mq 45s linear infinite}
+  .mq:hover .tr{animation-play-state:paused}
+  .mq span{display:inline-flex;align-items:center;gap:14px;padding:0 22px;font-weight:700;color:var(--navy);font-size:16px;white-space:nowrap}
+  .mq span::after{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--gold);margin-inline-start:22px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  </style>
+  <div class="mq" aria-label="Platforms"><div class="tr" id="mq"></div></div>
+
+  <style>
+  .intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+  .frame{position:relative;border-radius:16px}
+  .frame img{width:100%;display:block;border-radius:16px;aspect-ratio:4/3;object-fit:cover;box-shadow:0 30px 60px rgba(11,42,91,.2)}
+  .frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:16px;z-index:-1}
+  html[dir=rtl] .frame::before{inset:18px 18px -18px -18px}
+  .intro p{font-size:17px}
+  @media(max-width:860px){.intro .wrap{grid-template-columns:1fr}}
+  </style>
+  <div class="intro band light"><div class="wrap">
+    <div class="frame rv"><img src="img/office.jpg" alt="Central Gulf Technical office reception" loading="lazy"></div>
+    <div class="rv" style="--d:.15s">
+      <span class="kick"><span class="en">About us</span><span class="ar">من نحن</span></span>
+      <h2><span class="en">Professional assistance through authorized channels</span><span class="ar">خدمات مهنية عبر القنوات المعتمدة</span></h2>
+      <p><span class="en">We assist our customers with government transactions, Iqama services, sponsorship transfers, visa applications, business establishment, official documentation and administrative procedures through authorized channels.</span><span class="ar">نساعد عملاءنا في إنجاز المعاملات الحكومية وخدمات الإقامة ونقل الخدمات والتأشيرات وتأسيس الشركات وتجهيز المستندات الرسمية ومتابعة الإجراءات الإدارية عبر القنوات المعتمدة.</span></p>
+      <a class="btn b-line" href="#about"><span class="en">More about us</span><span class="ar">المزيد عنا</span></a>
+    </div>
+  </div></div>
+
+  <style>
+  .who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+  .wc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+  .wc::after{content:"";position:absolute;inset:auto -40% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.22),transparent 70%);transition:transform .6s}
+  .wc:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(11,42,91,.14)}.wc:hover::after{transform:scale(1.8)}
+  .wc .ico{margin-bottom:16px}.wc:hover .ico{animation:bob .6s}
+  @keyframes bob{40%{transform:translateY(-6px) rotate(-6deg)}}
+  .wc h3{font-size:19px;margin-bottom:8px}.wc p{margin:0;color:var(--mute);font-size:15px}
+  </style>
+  <div class="band ivory"><div class="wrap">
+    <div class="sec-h rv"><span class="kick"><span class="en">Who we serve</span><span class="ar">من نخدم</span></span><h2><span class="en">For individuals, families and businesses</span><span class="ar">للأفراد والعائلات والشركات</span></h2></div>
+    <div class="who" id="who"></div>
+  </div></div>
+
+  <style>
+  .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+  .pc{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;min-height:320px;background:var(--navy);box-shadow:0 14px 30px rgba(11,42,91,.15);transition:transform .35s,box-shadow .35s}
+  .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,28,61,.1) 20%,rgba(7,28,61,.92) 75%)}
+  .pc>div{position:absolute;inset-inline:0;bottom:0;z-index:1;padding:22px}
+  .pc h3{color:#fff;font-size:21px}.pc p{margin:8px 0 12px;color:#D5DDEB;font-size:15px}
+  .pc .go{color:var(--gold3);font-weight:700;font-size:14px;display:inline-flex;gap:8px;transition:gap .3s}
+  .pc:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(11,42,91,.3)}.pc:hover img{transform:scale(1.08)}.pc:hover .go{gap:14px}
+  .pc .cnt{position:absolute;top:16px;inset-inline-end:16px;z-index:1;background:var(--gold);color:var(--navy2);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+  </style>
+  <div class="band light"><div class="wrap">
+    <div class="sec-h rv"><span class="kick"><span class="en">Our services</span><span class="ar">خدماتنا</span></span><h2><span class="en">Everything handled in one office</span><span class="ar">جميع معاملاتكم في مكتب واحد</span></h2></div>
+    <div class="pcards" id="pcards"></div>
+  </div></div>
+
+  <style>
+  .stats{background:linear-gradient(120deg,var(--navy2),var(--navy) 60%,#16407f);color:#fff;position:relative;overflow:hidden}
+  .stats::before{content:"";position:absolute;inset:0;background:url(img/fountain.jpg) center/cover;opacity:.12}
+  .stats .wrap{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px}
+  .st{text-align:center;padding:22px 10px;border:1px solid rgba(230,207,143,.3);border-radius:14px;background:rgba(7,28,61,.35);transition:transform .3s,border-color .3s}
+  .st:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .st b{display:block;font-family:Montserrat,sans-serif;font-size:clamp(36px,4.6vw,52px);color:var(--gold3);line-height:1.1;font-variant-numeric:tabular-nums}
+  .st span{color:#DCE3EF;font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative;counter-reset:s}
+  .steps::before{content:"";position:absolute;top:34px;inset-inline:12%;height:3px;background:var(--line)}
+  .steps::after{content:"";position:absolute;top:34px;inset-inline-start:12%;width:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold3));transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+  .steps.in::after{width:76%}
+  .step{position:relative;z-index:1;text-align:center;padding:0 6px}
+  .step .n{width:70px;height:70px;margin:0 auto 18px;border-radius:50%;background:#fff;border:3px solid var(--gold);display:grid;place-items:center;box-shadow:0 10px 24px rgba(11,42,91,.12);transition:transform .35s,background .35s}
+  .step .n svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+  .step:hover .n{transform:scale(1.1);background:var(--navy)}.step:hover .n svg{stroke:var(--gold3)}
+  .step small{display:block;color:var(--gold7);font-weight:700;font-size:13px;margin-bottom:4px}
+  .step h3{font-size:18px;margin-bottom:8px}.step p{margin:0;color:var(--mute);font-size:15px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:36px}.steps::before,.steps::after{display:none}}
+  @media(max-width:480px){.steps{grid-template-columns:1fr}}
+  .pop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+  .pp{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;border:1px solid var(--line);background:#fff;text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
+  .pp .ico{width:46px;height:46px}.pp b{display:block;font-size:15px;color:var(--h);line-height:1.35}.pp small{color:var(--wad);font-weight:600;font-size:13px}
+  .pp:hover{transform:translateY(-4px);border-color:var(--wa);box-shadow:0 16px 32px rgba(18,140,126,.15)}.pp:hover .ico{background:var(--wad)}
+  </style>
+  <div class="band stats"><div class="wrap" id="stats"></div></div>
+
+  <div class="band ivory"><div class="wrap">
+    <div class="sec-h rv"><span class="kick"><span class="en">How it works</span><span class="ar">كيف نعمل</span></span><h2><span class="en">Four simple steps</span><span class="ar">أربع خطوات بسيطة</span></h2></div>
+    <div class="steps" id="steps"></div>
+  </div></div>
+
+  <div class="band light"><div class="wrap">
+    <div class="sec-h rv"><span class="kick"><span class="en">Most requested</span><span class="ar">الأكثر طلباً</span></span><h2><span class="en">Popular services</span><span class="ar">الخدمات الأكثر طلباً</span></h2><p><span class="en">Tap a service to ask us about it on WhatsApp.</span><span class="ar">اضغط على الخدمة للاستفسار عنها عبر واتساب.</span></p></div>
+    <div class="pop" id="pop"></div>
+  </div></div>
+
+  <div class="band dark why-b"><div class="wrap">
+    <div class="sec-h rv"><span class="kick"><span class="en">Why choose us?</span><span class="ar">لماذا تختار مكتبنا؟</span></span><h2><span class="en">Your requirements. Our commitment. Professional service.</span><span class="ar">متطلباتكم، التزامنا، وخدماتنا المهنية.</span></h2></div>
+    <div class="whyg"></div>
+  </div></div>
+
+
+  <div class="band ivory"><div class="wrap vidw">
+    <div class="rv"><span class="kick"><span class="en">Watch</span><span class="ar">شاهد</span></span><h2><span class="en">Fast. Reliable. Professional.</span><span class="ar">سرعة. موثوقية. احترافية.</span></h2><p style="color:var(--mute);font-size:17px"><span class="en">Your trusted partner in Saudi Arabia for Nakal Kafala and all government services.</span><span class="ar">شريككم الموثوق في المملكة لنقل الكفالة وجميع الخدمات الحكومية.</span></p><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/966546384816"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span class="en">Contact on WhatsApp</span><span class="ar">تواصل عبر واتساب</span></a></div>
+    <div class="vid rv" style="--d:.15s"><video controls preload="metadata" playsinline poster="img/promo-poster.jpg"><source src="img/promo.mp4" type="video/mp4"></video></div>
+  </div></div>
+  <div class="band light"><div class="wrap areas">
+    <div class="rv"><span class="kick"><span class="en">Our service areas</span><span class="ar">مناطق خدماتنا</span></span><h2><span class="en">Jeddah and all regions of Saudi Arabia</span><span class="ar">جدة وجميع مناطق المملكة العربية السعودية</span></h2></div>
+    <div class="cities"></div>
+  </div></div>
+
+  <style>
+  .faq{max-width:860px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;transition:border-color .3s,box-shadow .3s}
+  .faq details[open]{border-color:var(--gold);box-shadow:0 14px 30px rgba(11,42,91,.08)}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:700;color:var(--h);display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold3);display:grid;place-items:center;font-size:20px;transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{margin:0;padding:0 20px 18px;color:var(--mute);animation:drop .35s}
+  </style>
+  <div class="band ivory"><div class="wrap">
+    <div class="sec-h rv"><span class="kick"><span class="en">FAQ</span><span class="ar">الأسئلة الشائعة</span></span><h2><span class="en">Frequently asked questions</span><span class="ar">الأسئلة الشائعة</span></h2></div>
+    <div class="faq" id="faq"></div>
+  </div></div>
+  <div class="ctab"></div>
+</section>
+
+<style>
+.why-b .whyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.w{border:1px solid #29467a;border-radius:12px;padding:18px;display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s,transform .3s}
+.w:hover{background:rgba(201,162,74,.1);border-color:var(--gold);transform:translateY(-3px)}
+.w svg{flex:none;width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2.2;margin-top:1px}
+.w span{font-weight:500}
+.areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.cities{display:flex;flex-wrap:wrap;gap:10px}
+.cities>span{border:1.5px solid var(--line);color:var(--navy);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;background:#fff;transition:all .25s}
+.cities>span:hover{border-color:var(--gold);color:var(--gold7);transform:translateY(-2px)}
+.cities>span.hq{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:760px){.areas{grid-template-columns:1fr}}
+.ctab{background:linear-gradient(120deg,#B8903A,#E6CF8F 50%,#C9A24A);padding:clamp(36px,5vw,60px) max(5vw,16px)}
+.ctab .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.ctab h2{font-size:clamp(24px,3vw,34px);color:var(--navy2)}.ctab p{margin:6px 0 0;color:#3b2f10;font-weight:500}
+.ctab .b-wa{border-color:var(--navy2)}
+</style>
+
+<style>
+.phero{position:relative;min-height:clamp(300px,44vh,440px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy2)}
+.phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
+.phero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(7,28,61,.95) 0%,rgba(11,42,91,.7) 45%,rgba(11,42,91,.25) 100%)}
+.phero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;z-index:2;background:linear-gradient(90deg,#B8903A,#E6CF8F 45%,#C9A24A)}
+.phero .wrap{position:relative;z-index:2;width:100%;padding:clamp(40px,6vw,72px) max(5vw,16px) clamp(32px,4vw,52px)}
+.crumb{font-size:14px;color:var(--gold3);margin-bottom:12px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.phero h1{color:#fff;font-size:clamp(32px,4.4vw,52px)}
+.phero p{color:#DCE3EF;font-size:17px;max-width:680px;margin:14px 0 22px}
+</style>
+<section class="page" id="p-about">
+  <div class="phero"><img src="img/officewide.jpg" alt="" style="object-position:center 30%"><div class="wrap ent">
+    <div class="crumb"><a href="#home"><span class="en">Home</span><span class="ar">الرئيسية</span></a> / <span class="en">About Us</span><span class="ar">من نحن</span></div>
+    <h1><span class="en">About Us</span><span class="ar">من نحن</span></h1>
+    <p><span class="en">Maktab Mohammed Abdullah – Jeddah Different Services</span><span class="ar">مكتب محمد عبدالله للخدمات المتنوعة – جدة</span></p>
+  </div></div>
+  <style>
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:26px}
+  .facts div{border-inline-start:3px solid var(--gold);padding:8px 14px;background:var(--ivory);border-radius:0 10px 10px 0}
+  html[dir=rtl] .facts div{border-radius:10px 0 0 10px}
+  .facts b{display:block;color:var(--h);font-size:15px}.facts span{color:var(--mute);font-size:14px}
+  .vid{border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.35);background:#000}
+  .vid video{display:block;width:100%;aspect-ratio:816/480}
+  .vidw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+  @media(max-width:860px){.vidw{grid-template-columns:1fr}}
+  </style>
+  <div class="intro band light"><div class="wrap">
+    <div class="frame rv"><img src="img/office.jpg" alt="Office reception with CGT logo wall" loading="lazy"></div>
+    <div class="rv" style="--d:.15s">
+      <span class="kick"><span class="en">Who we are</span><span class="ar">من نحن</span></span>
+      <h2><span class="en">Professional assistance across Saudi Arabia</span><span class="ar">خدمات مهنية في جميع أنحاء المملكة</span></h2>
+      <p><span class="en">Maktab Mohammed Abdullah – Jeddah Different Services provides professional assistance to individuals, expatriates, families, businessmen, investors, establishments, companies and factories across Saudi Arabia.</span><span class="ar">يقدم مكتب محمد عبدالله للخدمات المتنوعة بجدة خدمات مهنية متكاملة للأفراد والمقيمين والعائلات ورجال الأعمال والمستثمرين والمؤسسات والشركات والمصانع في جميع أنحاء المملكة العربية السعودية.</span></p>
+      <p><span class="en">We assist our customers with government transactions, Iqama services, sponsorship transfers, visa applications, business establishment, official documentation and administrative procedures through authorized channels.</span><span class="ar">نساعد عملاءنا في إنجاز المعاملات الحكومية وخدمات الإقامة ونقل الخدمات والتأشيرات وتأسيس الشركات وتجهيز المستندات الرسمية ومتابعة الإجراءات الإدارية عبر القنوات المعتمدة.</span></p>
+      <div class="facts">
+        <div><b><span class="en">14 service categories</span><span class="ar">14 فئة خدمات</span></b><span class="en">Individuals &amp; companies</span><span class="ar">للأفراد والشركات</span></div>
+        <div><b><span class="en">4 languages</span><span class="ar">4 لغات</span></b><span class="en">Arabic, English, Hindi, Urdu</span><span class="ar">العربية والإنجليزية والهندية والأردية</span></div>
+        <div><b><span class="en">Nationwide</span><span class="ar">جميع المناطق</span></b><span class="en">Based in Jeddah</span><span class="ar">مقرنا في جدة</span></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band dark"><div class="wrap vidw">
+    <div class="rv"><span class="kick"><span class="en">Watch</span><span class="ar">شاهد</span></span><h2><span class="en">Fast. Reliable. Professional.</span><span class="ar">سرعة. موثوقية. احترافية.</span></h2><p style="color:#C8D1E0;font-size:17px"><span class="en">Your trusted partner in Saudi Arabia for Nakal Kafala and all government services.</span><span class="ar">شريككم الموثوق في المملكة لنقل الكفالة وجميع الخدمات الحكومية.</span></p></div>
+    <div class="vid rv" style="--d:.15s"><video controls preload="metadata" playsinline poster="img/promo-poster.jpg"><source src="img/promo.mp4" type="video/mp4"></video></div>
+  </div></div>
+  <div class="band ivory why-b"><div class="wrap">
+    <div class="sec-h rv"><span class="kick"><span class="en">Why choose us?</span><span class="ar">لماذا تختار مكتبنا؟</span></span><h2><span class="en">Your requirements. Our commitment.</span><span class="ar">متطلباتكم، التزامنا.</span></h2></div>
+    <div class="whyg lightw"></div>
+  </div></div>
+  <div class="band light"><div class="wrap areas">
+    <div class="rv"><span class="kick"><span class="en">Our service areas</span><span class="ar">مناطق خدماتنا</span></span><h2><span class="en">Jeddah and all regions of Saudi Arabia</span><span class="ar">جدة وجميع مناطق المملكة العربية السعودية</span></h2></div>
+    <div class="cities"></div>
+  </div></div>
+  <div class="ctab"></div>
+</section>
+<style>
+.lightw .w{background:#fff;border-color:var(--line)}.lightw .w span{color:var(--ink)}.lightw .w:hover{background:#fff;border-color:var(--gold);box-shadow:0 14px 28px rgba(11,42,91,.1)}
+</style>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s}
+.cat::before{content:"";position:absolute;inset-inline:22px;top:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .4s;border-radius:0 0 3px 3px}
+.cat:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(11,42,91,.13);border-color:#d8c79a}.cat:hover::before{transform:scaleX(1)}
+.cat .top{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.ico{flex:none;width:52px;height:52px;border-radius:12px;background:var(--navy);display:grid;place-items:center;transition:transform .4s,background .3s}
+.cat:hover .ico{transform:rotate(-6deg) scale(1.06);background:var(--navy7)}
+.ico svg{width:25px;height:25px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat h3{font-size:18px}.cat .ar-t{color:var(--gold7);font-size:14px;margin-top:4px;font-family:"IBM Plex Sans Arabic",sans-serif}
+.cat ul{list-style:none;margin:0;padding:0;flex:1}
+.cat li{border-top:1px solid var(--line)}
+.cat li a{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 6px;margin-inline:-6px;border-radius:6px;text-decoration:none;font-size:15px;min-height:42px;transition:background .2s,color .2s,padding .2s}
+.cat li a i{font-style:normal;color:var(--wad);font-weight:600;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.cat li a:hover{background:var(--ivory);color:var(--gold7);padding-inline-start:12px}.cat li a:hover i,.cat li a:focus i{opacity:1}
+.cat li.x{display:none}.cat.open li.x{display:block;animation:drop .3s}
+.more{margin-top:12px;align-self:flex-start;background:none;border:1.5px solid var(--line);color:var(--h);border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;transition:all .25s}
+.more:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+.note{margin-top:14px;padding:12px 14px;border-radius:10px;background:#F1F7F3;border:1px solid #cfe5d8;font-size:14px}.note b{color:var(--palm)}
+@media(hover:none){.cat li a i{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;display:inline-flex;gap:9px;align-items:center;transition:all .25s}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);transition:transform .25s}
+.chip:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 20px rgba(11,42,91,.1)}.chip:hover::before{transform:scale(1.5)}
+.fine{display:block;color:var(--mute);margin-top:22px;font-size:13px}
+</style>
+<div id="pp"></div>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.card-c{background:var(--navy);color:#fff;border-radius:16px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.card-c::before{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(201,162,74,.35)}
+.card-c h3{color:#fff;font-size:22px}.card-c .role{color:var(--gold3);margin:4px 0 20px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid #29467a}
+.row svg{flex:none;width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2}
+.row small{display:block;color:#AFC0DA;font-size:13px}.row a{text-decoration:none}.row a:hover{color:var(--gold3)}
+form{display:grid;gap:14px;align-content:start;background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+label{font-weight:600;font-size:14px;color:var(--h);display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:8px;padding:12px;background:#fff;color:var(--ink);min-height:48px;width:100%;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.2);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fmsg{font-size:14px;color:var(--palm);min-height:20px}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}@media(max-width:480px){.two{grid-template-columns:1fr}}
+.terms{max-width:900px;font-size:15px;color:var(--mute)}
+</style>
+<section class="page" id="p-contact">
+  <div class="phero"><img src="img/city.jpg" alt="" style="object-position:center 35%"><div class="wrap ent">
+    <div class="crumb"><a href="#home"><span class="en">Home</span><span class="ar">الرئيسية</span></a> / <span class="en">Contact Us</span><span class="ar">اتصل بنا</span></div>
+    <h1><span class="en">Contact Us Today</span><span class="ar">تواصل معنا اليوم</span></h1>
+    <p><span class="en">Your requirements. Our commitment. Professional service.</span><span class="ar">متطلباتكم، التزامنا، وخدماتنا المهنية.</span></p>
+    <div class="ctas"><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/966546384816"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span class="en">Contact on WhatsApp</span><span class="ar">تواصل عبر واتساب</span></a></div>
+  </div></div>
+  <div class="contact band light"><div class="wrap">
+    <div class="card-c rv">
+      <h3>MAKTAB MOHAMMED ABDULLAH</h3>
+      <div class="role"><span class="en">Jeddah Different Services</span><span class="ar">مكتب محمد عبدالله للخدمات المتنوعة – جدة</span></div>
+      <div class="row"><svg viewBox="0 0 24 24"><use href="#i-us"/></svg><div><small><span class="en">Contact</span><span class="ar">للتواصل</span></small><span class="en">Mohammed Abdullah, Operations Manager</span><span class="ar">محمد عبدالله، مدير العمليات</span></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg><div><small><span class="en">Call &amp; WhatsApp</span><span class="ar">الاتصال والواتساب</span></small><a href="https://wa.me/966546384816" target="_blank" rel="noopener" class="ltr">+966 54 638 4816</a></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><small><span class="en">Email</span><span class="ar">البريد الإلكتروني</span></small><a href="mailto:abdullahkumar966@gmail.com">abdullahkumar966@gmail.com</a></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small><span class="en">Location</span><span class="ar">الموقع</span></small><span class="en">Street 40, Aziziyah, Mushrefah District, near Palestine Street, Jeddah, Kingdom of Saudi Arabia</span><span class="ar">شارع 40، العزيزية، حي مشرفة، بالقرب من شارع فلسطين، جدة، المملكة العربية السعودية</span></div></div>
+    </div>
+    <form id="f" class="rv" style="--d:.15s" novalidate>
+      <h3><span class="en">Send your request</span><span class="ar">أرسل طلبك</span></h3>
+      <p style="margin:0;color:var(--mute)"><span class="en">It opens WhatsApp with your details filled in.</span><span class="ar">سيفتح واتساب ببياناتك جاهزة.</span></p>
+      <div class="two">
+        <label><span class="en">Full name</span><span class="ar">الاسم الكامل</span><input id="fn" required></label>
+        <label><span class="en">Mobile number</span><span class="ar">رقم الجوال</span><input id="fp" type="tel" inputmode="tel" dir="ltr" required></label>
+      </div>
+      <label><span class="en">Service</span><span class="ar">الخدمة</span><select id="fs"></select></label>
+      <label><span class="en">Preferred language</span><span class="ar">اللغة المفضلة</span><select id="fl"><option>English</option><option>العربية</option><option>Hindi</option><option>Urdu</option></select></label>
+      <label><span class="en">Message</span><span class="ar">الرسالة</span><textarea id="fm"></textarea></label>
+      <button class="btn b-wa" type="submit" style="justify-self:start"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span class="en">Send on WhatsApp</span><span class="ar">إرسال عبر واتساب</span></button>
+      <div class="fmsg" id="fmsg" aria-live="polite"></div>
+    </form>
+  </div></div>
+  <div class="band ivory"><div class="wrap terms rv">
+    <span class="kick"><span class="en">Terms &amp; service policy</span><span class="ar">شروط وسياسة الخدمات</span></span>
+    <p><span class="en">All services are subject to applicable laws, customer eligibility, required documentation and approval from the relevant authorities. Government fees, third-party fees and office service charges may vary. We do not guarantee government or embassy approvals. Regulated services are coordinated through appropriately authorized providers where required.</span><span class="ar">تخضع جميع الخدمات للأنظمة المعمول بها وأهلية العميل والمستندات المطلوبة وموافقة الجهات المختصة. وقد تختلف الرسوم الحكومية ورسوم الجهات الخارجية وأتعاب المكتب. ولا نضمن موافقات الجهات الحكومية أو السفارات، ويتم تنسيق الخدمات التي تتطلب ترخيصاً خاصاً من خلال الجهات المرخصة عند الحاجة.</span></p>
+  </div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy2);color:#C8D1E0;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:var(--gold3);font-size:15px;margin:0 0 12px;font-family:Montserrat,sans-serif}
+footer ul{list-style:none;margin:0;padding:0}footer li{padding:4px 0}footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--gold3)}
+footer .logo{background:#fff;border-radius:10px;padding:10px;width:200px;display:block;margin-bottom:14px}
+.legal{border-top:1px solid #1f3a66;margin-top:36px;padding-top:22px;font-size:13px;line-height:1.7;color:#8FA0BD}
+@media(max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}}@media(max-width:520px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band" style="padding-bottom:100px">
+  <div class="wrap">
+    <div><img class="logo" src="img/logo.jpg" alt="Central Gulf Technical logo" loading="lazy">
+      <p style="margin:0"><b style="color:#fff">MAKTAB MOHAMMED ABDULLAH – JEDDAH DIFFERENT SERVICES</b><br>مكتب محمد عبدالله للخدمات المتنوعة – جدة</p></div>
+    <div><h4><span class="en">Pages</span><span class="ar">الصفحات</span></h4><ul id="fl1"></ul></div>
+    <div><h4><span class="en">Services</span><span class="ar">الخدمات</span></h4><ul id="fl2"></ul></div>
+    <div><h4><span class="en">Contact</span><span class="ar">اتصل بنا</span></h4><ul>
+      <li><a href="tel:+966546384816" class="ltr">+966 54 638 4816</a></li>
+      <li><a href="https://wa.me/966546384816" target="_blank" rel="noopener"><span class="en">Contact on WhatsApp</span><span class="ar">تواصل عبر واتساب</span></a></li>
+      <li><a href="mailto:abdullahkumar966@gmail.com">abdullahkumar966@gmail.com</a></li>
+      <li><span class="en">Jeddah, Kingdom of Saudi Arabia</span><span class="ar">جدة، المملكة العربية السعودية</span></li></ul></div>
+  </div>
+  <div class="wrap legal" style="display:block">
+    <span class="en">All services are subject to applicable laws, customer eligibility, required documentation and approval from the relevant authorities. We do not guarantee government or embassy approvals.</span><span class="ar">تخضع جميع الخدمات للأنظمة المعمول بها وأهلية العميل وموافقة الجهات المختصة. ولا نضمن موافقات الجهات الحكومية أو السفارات.</span><br>
+    CR No. ________ · VAT No. ________ · <span class="en">Demo website. Images are frames from the client's own artwork and video.</span><span class="ar">موقع تجريبي. الصور من تصاميم ومقطع العميل.</span>
+  </div>
+</footer>
+
+<style>
+.fab{position:fixed;inset-inline-end:22px;bottom:24px;z-index:30;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:pop .6s ease-out 1s both,glow 2.4s 1.6s infinite;transition:transform .25s}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:32px;height:32px;fill:#fff}
+.fab .tip{position:absolute;inset-inline-end:74px;white-space:nowrap;background:#fff;color:var(--navy);font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;transform:translateX(8px);transition:all .25s;pointer-events:none}
+.fab:hover .tip{opacity:1;transform:none}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.mbar{display:none;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--navy2);border-top:3px solid var(--gold);grid-template-columns:repeat(3,1fr)}
+.mbar a{color:#fff;text-decoration:none;text-align:center;padding:12px 4px;font-size:14px;font-weight:700;min-height:54px;display:flex;align-items:center;justify-content:center;gap:6px}
+.mbar a.w{background:var(--wa);color:#04361d}
+@media(max-width:760px){.mbar{display:grid}.fab{display:none}}
+</style>
+<a class="fab" href="https://wa.me/966546384816" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="tip"><span class="en">Chat on WhatsApp</span><span class="ar">تواصل عبر واتساب</span></span><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+<nav class="mbar" aria-label="Quick contact">
+  <a href="tel:+966546384816">📞 <span class="en">Call</span><span class="ar">اتصال</span></a>
+  <a class="w" href="https://wa.me/966546384816" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="#contact"><span class="en">Request</span><span class="ar">اطلب خدمة</span></a>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-us" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+</svg>
+
+<script>
+{
+const WA='https://wa.me/966546384816?text=';
+const I={id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 13h4M6 16h6"/>',
+work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+fam:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.5 1.3-4.5 3-4.5s4 2 4 4.5"/>',
+exit:'<path d="M2 16l20-8-6 12-3-5-5 3 1-5z"/>',
+alert:'<path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/>',
+visa:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+build:'<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/>',
+lic:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14l2.5 2.5L16 11"/>',
+hand:'<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M13 15l2.5 2.5a1.4 1.4 0 0 0 2-2l-3-3M2 12l5-5 4 2 3-2 6 5-3 3M7 7l-5 5 6 6 3-1"/>',
+doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/>',
+brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><circle cx="12" cy="13" r="2"/>',
+gov:'<path d="M3 21h18M4 10h16M12 3 3 8h18zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
+check:'<path d="m5 12 5 5 9-10"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const P=s=>s.trim().split('\n').map(l=>l.split('|').map(x=>x.trim()));
+const C=[
+{n:1,p:'iqama',ic:'id',en:'Iqama & Sponsorship Transfer Services',ar:'خدمات الإقامة ونقل الكفالة',it:P(`New Iqama issuance|إصدار إقامة جديدة
+Iqama renewal|تجديد الإقامة
+Three-month Iqama renewal|تجديد الإقامة لمدة ثلاثة أشهر
+Six-month Iqama renewal|تجديد الإقامة لمدة ستة أشهر
+One-year Iqama renewal|تجديد الإقامة لمدة سنة
+Expired Iqama assistance|معالجة الإقامات المنتهية
+Sponsorship transfer|نقل الكفالة
+First, second and third sponsorship transfer|نقل الكفالة للمرة الأولى والثانية والثالثة
+Transfer to small establishments|نقل الخدمات إلى المؤسسات الصغيرة
+Transfer to large companies|نقل الخدمات إلى الشركات الكبرى
+Transfer to factories|نقل الخدمات إلى المصانع
+Transfer from individual to company|نقل الخدمات من فرد إلى شركة
+Domestic worker sponsorship transfer|نقل خدمات العمالة المنزلية
+Passport information update|نقل معلومات الجواز
+Profession change|تغيير المهنة
+Dependent separation|فصل التابعين
+Addition of family dependents|إضافة التابعين
+Lost Iqama replacement|إصدار بدل فاقد للإقامة
+Iqama fines and status assistance|معالجة مخالفات ومشكلات الإقامة`),
+note:['<b>Special work permit services:</b> sponsorship transfer assistance for small establishments, large companies and factories. <b>SAR 100</b> basic Ministry of Labor work permit fee for eligible cases. Financial levies and other government charges may apply.','<b>خدمات خاصة لرخص العمل:</b> خدمات نقل الكفالة إلى المؤسسات الصغيرة والشركات الكبرى والمصانع. <b>رسوم رخصة العمل الأساسية 100 ريال</b> للحالات المستوفية للشروط، وقد تضاف رسوم المقابل المالي والرسوم الحكومية الأخرى.']},
+{n:4,p:'iqama',ic:'exit',en:'Final Exit & Exit Re-entry Services',ar:'خدمات الخروج النهائي والخروج والعودة',it:P(`Final exit visa issuance|إصدار تأشيرة خروج نهائي
+Final exit visa cancellation|إلغاء تأشيرة الخروج النهائي
+Expired final exit visa assistance|معالجة تأشيرة الخروج النهائي المنتهية
+Final exit with expired Iqama|إجراءات الخروج النهائي للإقامة المنتهية
+Final exit for Huroob cases|معالجة حالات الخروج النهائي مع بلاغ التغيب
+Final exit status correction|تصحيح أوضاع الخروج النهائي
+Exit and re-entry visa issuance|إصدار تأشيرة خروج وعودة
+Exit and re-entry visa extension|تمديد تأشيرة خروج وعودة
+Multiple exit and re-entry visas|تأشيرات خروج وعودة متعددة
+Expired tourist visa departure assistance|إجراءات مغادرة أصحاب التأشيرات السياحية المنتهية
+Expired Umrah visa departure assistance|إجراءات مغادرة أصحاب تأشيرات العمرة المنتهية
+Expired business and visit visa assistance|معالجة تأشيرات الأعمال والزيارات المنتهية
+Departure assistance for visa overstayers|متابعة إجراءات المغادرة لمخالفي مدة التأشيرة`)},
+{n:5,p:'iqama',ic:'alert',en:'Huroob & Complex Case Services',ar:'خدمات معالجة بلاغات التغيب والحالات المعقدة',it:P(`Huroob status review|مراجعة حالة بلاغ الهروب
+Huroob cancellation assistance|متابعة طلبات إلغاء بلاغات التغيب
+Absent-from-work cases|معالجة حالات متغيب عن العمل
+Suspended employment cases|معالجة حالات موقوف عن العمل
+Sponsorship transfer for eligible Huroob cases|نقل الخدمات لحالات التغيب المستوفية للشروط
+Final exit assistance for Huroob cases|إجراءات الخروج النهائي لحالات التغيب
+Cancelled and invalid transaction review|معالجة المعاملات الملغاة وغير السارية
+Expired visa reactivation or extension eligibility|دراسة أهلية إعادة تفعيل التأشيرات المنتهية أو تمديدها
+Work permit problems|معالجة مشكلات رخص العمل
+Jawazat transaction problems|معالجة مشكلات معاملات الجوازات
+Ministry of Labor transaction problems|معالجة مشكلات معاملات وزارة الموارد البشرية
+Employment status correction|تصحيح الوضع العمالي
+Residency status correction|تصحيح أوضاع الإقامة
+Labor complaint assistance|المساعدة في تقديم ومتابعة الشكاوى العمالية
+Government transaction follow-up|متابعة المعاملات الحكومية`),
+note:['All cases are reviewed individually according to applicable government regulations.','تتم دراسة كل حالة بشكل مستقل وفق الأنظمة والتعليمات الحكومية المعمول بها.']},
+{n:2,p:'visa',ic:'work',en:'Work Visa & Domestic Worker Services',ar:'خدمات تأشيرات العمل والعمالة المنزلية',it:P(`Saudi employment visa assistance|خدمات تأشيرات العمل السعودية
+Temporary work visas|تأشيرات العمل المؤقتة
+Three-month temporary work visas|تأشيرات العمل المؤقتة لمدة ثلاثة أشهر
+Factory employment visas|تأشيرات عمال المصانع
+Company employment visas|تأشيرات عمل الشركات
+Establishment employment visas|تأشيرات عمل المؤسسات
+Private driver visas|تأشيرات سائق خاص
+Male domestic worker visas|تأشيرات عامل منزلي
+Female domestic worker visas|تأشيرات عاملة منزلية
+Livestock worker visas|تأشيرات عامل تربية مواشي
+Heavy truck driver visas|تأشيرات سائق شاحنة ثقيلة
+Construction worker visas|تأشيرات عامل إنشاءات
+Manufacturing worker visas|تأشيرات عامل تصنيع
+Loading and unloading worker visas|تأشيرات عامل تحميل وتنزيل
+Medical and healthcare employment visas|تأشيرات الكوادر الطبية والصحية
+Visa authorization|التفويض على التأشيرات
+Visa cancellation and refund assistance|إلغاء التأشيرات ومتابعة استرداد الرسوم
+Lawful employment and sponsorship arrangements|ترتيبات العمل والكفالة النظامية
+Musaned platform assistance|خدمات منصة مساند`)},
+{n:3,p:'visa',ic:'fam',en:'Family Visa Services',ar:'خدمات التأشيرات العائلية',it:P(`Permanent family visa|تأشيرة استقدام عائلي دائم
+Family visit visa|تأشيرة زيارة عائلية
+Family visit visa extension|تمديد الزيارة العائلية
+Single-entry family visit visa|تأشيرة زيارة عائلية سفرة واحدة
+Multiple-entry family visit visa|تأشيرة زيارة عائلية متعددة السفرات
+Personal visit visa|تأشيرة زيارة شخصية
+Family visa chamber attestation|تصديق طلب الزيارة العائلية من الغرفة التجارية
+Expired family visit visa assistance|معالجة الزيارات العائلية المنتهية
+Departure assistance for expired family visits|إجراءات مغادرة أصحاب الزيارات العائلية المنتهية
+Family medical insurance|التأمين الطبي للزيارات العائلية
+Family visit status correction|تصحيح أوضاع الزيارات العائلية
+Visit-to-residency eligibility assistance|دراسة أهلية تحويل الزيارة إلى إقامة وفق الأنظمة`)},
+{n:6,p:'visa',ic:'visa',en:'Saudi Visa Services',ar:'خدمات التأشيرات السعودية',it:P(`Saudi Umrah visas|تأشيرات العمرة
+Saudi tourist visas|التأشيرات السياحية السعودية
+Saudi business visas|تأشيرات زيارة الأعمال
+Commercial visit visas|تأشيرات الزيارة التجارية
+Saudi work visas|تأشيرات العمل السعودية
+Temporary employment visas|تأشيرات العمل المؤقتة
+Family visit visas|تأشيرات الزيارة العائلية
+Personal visit visas|تأشيرات الزيارة الشخصية
+Medical treatment visas|تأشيرات العلاج
+Transit visas|تأشيرات المرور
+Visa invitation letters|خطابات الدعوة للتأشيرات
+Visa application and status tracking|تقديم ومتابعة طلبات التأشيرات
+Embassy documentation assistance|تجهيز مستندات السفارات
+Nusuk platform assistance|خدمات منصة نسك`),
+note:['<b>Saudi Umrah &amp; visa assistance for multiple nationalities:</b> India, Pakistan, Bangladesh, Sri Lanka, Indonesia, Sudan, Turkey, Fiji, Canada, Egypt, Morocco, Yemen, Nepal, Philippines and other eligible nationalities.','<b>خدمات تأشيرات العمرة والتأشيرات السعودية لمختلف الجنسيات:</b> الهند، باكستان، بنغلاديش، سريلانكا، إندونيسيا، السودان، تركيا، فيجي، كندا، مصر، المغرب، اليمن، نيبال، الفلبين وغيرها من الجنسيات المؤهلة.']},
+{n:7,p:'visa',ic:'globe',en:'International Visa & E-Visa Services',ar:'خدمات التأشيرات الدولية والتأشيرات الإلكترونية',it:P(`UAE and Dubai visas|تأشيرات الإمارات ودبي
+Bahrain visas|تأشيرات البحرين
+Qatar visas|تأشيرات قطر
+Oman visas|تأشيرات سلطنة عمان
+Kuwait visa assistance|خدمات تأشيرات الكويت
+Turkey tourist visas|تأشيرات تركيا السياحية
+Egypt visa assistance|خدمات تأشيرات مصر
+Georgia visa assistance|خدمات تأشيرات جورجيا
+Azerbaijan visas|تأشيرات أذربيجان
+Malaysia visas|تأشيرات ماليزيا
+Singapore visa assistance|خدمات تأشيرات سنغافورة
+Thailand visas|تأشيرات تايلاند
+Indonesia visas|تأشيرات إندونيسيا
+India visa assistance|خدمات تأشيرات الهند
+Pakistan visa assistance|خدمات تأشيرات باكستان
+Bangladesh visa assistance|خدمات تأشيرات بنغلاديش
+Sri Lanka visas|تأشيرات سريلانكا
+Canada visa application assistance|المساعدة في طلبات تأشيرات كندا
+UK visa application assistance|المساعدة في طلبات تأشيرات بريطانيا
+USA visa application assistance|المساعدة في طلبات تأشيرات أمريكا
+Schengen visa application assistance|المساعدة في طلبات تأشيرات شنغن
+International tourist and business visa applications|خدمات التأشيرات السياحية والتجارية الدولية
+Embassy appointment booking|حجز مواعيد السفارات
+Travel document preparation|تجهيز مستندات السفر
+Travel insurance assistance|خدمات تأمين السفر`),
+note:['Visa type and electronic visa eligibility depend on nationality, residency and destination-country requirements.','يعتمد نوع التأشيرة وأهلية الحصول على التأشيرة الإلكترونية على الجنسية والإقامة وشروط الدولة المعنية.']},
+{n:9,p:'business',ic:'build',en:'Company Formation & Investment Services',ar:'خدمات تأسيس الشركات والاستثمار',it:P(`New company formation|تأسيس الشركات الجديدة
+Establishment registration|فتح المؤسسات
+LLC company formation|تأسيس الشركات ذات المسؤولية المحدودة
+Foreign investment registration|تسجيل الاستثمار الأجنبي
+MISA investment services|خدمات وزارة الاستثمار
+100% foreign ownership eligibility assistance|خدمات تأسيس الشركات بملكية أجنبية كاملة للأنشطة المؤهلة
+Commercial registration issuance|إصدار السجل التجاري
+Commercial registration annual confirmation|التأكيد السنوي للسجل التجاري
+Commercial registration amendments|تعديل السجل التجاري
+Addition and modification of business activities|إضافة وتعديل الأنشطة التجارية
+Articles of Association preparation|إعداد عقود التأسيس
+Articles of Association amendment|تعديل عقود التأسيس
+General Manager appointment documentation|إجراءات تعيين المدير العام
+Company management amendments|تعديل إدارة الشركات
+Ultimate Beneficial Owner registration|تسجيل المستفيد الحقيقي
+Company branch registration|تسجيل فروع الشركات
+Establishment-to-company conversion|تحويل المؤسسة إلى شركة
+Corporate National Address|العنوان الوطني للشركات
+Corporate bank account documentation assistance|تجهيز مستندات فتح الحسابات البنكية للشركات
+Company closure and liquidation coordination|متابعة إجراءات إغلاق وتصفية الشركات`)},
+{n:10,p:'business',ic:'lic',en:'Balady & Commercial Licensing Services',ar:'خدمات البلدية والتراخيص التجارية',it:P(`Balady commercial license issuance|إصدار الرخص التجارية البلدية
+Balady license renewal|تجديد الرخص البلدية
+Commercial activity modification|تعديل النشاط التجاري
+Commercial license cancellation|إلغاء الرخص التجارية
+Commercial Ejar contracts|عقود الإيجار التجاري
+Residential Ejar assistance|خدمات عقود الإيجار السكني
+Salamah and Civil Defense license coordination|متابعة تراخيص سلامة والدفاع المدني
+Technical report coordination|تنسيق التقارير الفنية
+Municipality approval follow-up|متابعة الموافقات البلدية
+Signboard permit assistance|خدمات تصاريح اللوحات
+Health certificate assistance|خدمات الشهادات الصحية
+Municipal violation assistance|معالجة المخالفات البلدية
+Factory and warehouse licensing assistance|خدمات تراخيص المصانع والمستودعات`)},
+{n:11,p:'business',ic:'hand',en:'Vendor Code, Chamber & Ajeer Services',ar:'خدمات تسجيل الموردين والغرفة التجارية وأجير',it:P(`Vendor code registration|تسجيل الموردين وإصدار رقم المورد
+Supplier registration assistance|تسجيل الموردين لدى الشركات
+Contractor registration assistance|تسجيل المقاولين
+Corporate vendor documentation|تجهيز مستندات اعتماد الموردين
+Company prequalification documents|مستندات التأهيل المسبق للشركات
+Chamber of Commerce registration|التسجيل في الغرفة التجارية
+Chamber subscription assistance|خدمات اشتراكات الغرفة التجارية
+Electronic chamber attestation|التصديق الإلكتروني من الغرفة التجارية
+Visa application attestation|تصديق طلبات التأشيرات
+Salary certificate attestation|تصديق شهادات الراتب
+Commercial letter attestation|تصديق الخطابات التجارية
+Ajeer permit application assistance|خدمات إصدار تصاريح أجير
+Ajeer temporary employment arrangements|خدمات العمل المؤقت عبر أجير
+Qiwa employment contracts|توثيق عقود العمل عبر منصة قوى
+Government and corporate tender documentation|تجهيز مستندات المناقصات الحكومية والتجارية`)},
+{n:13,p:'business',ic:'calc',en:'Accounting, VAT & Insurance Services',ar:'خدمات المحاسبة والضريبة والتأمين',it:P(`VAT registration assistance|التسجيل في ضريبة القيمة المضافة
+ZATCA registration|التسجيل في هيئة الزكاة والضريبة والجمارك
+VAT return preparation coordination|تنسيق إعداد الإقرارات الضريبية
+E-invoicing assistance|خدمات الفوترة الإلكترونية
+Accounting and bookkeeping coordination|تنسيق خدمات المحاسبة ومسك الدفاتر
+Medical insurance|التأمين الطبي
+Employee medical insurance|التأمين الطبي للموظفين
+Family visit insurance|تأمين الزيارات العائلية
+Travel insurance|تأمين السفر
+Vehicle insurance assistance|خدمات تأمين المركبات
+Insurance renewal assistance|خدمات تجديد التأمين`)},
+{n:14,p:'business',ic:'brief',en:'Business & Administrative Support',ar:'خدمات دعم الأعمال والخدمات الإدارية',it:P(`Business administration support|خدمات الدعم الإداري للأعمال
+Government transaction follow-up|متابعة المعاملات الحكومية
+Corporate PRO services|خدمات العلاقات الحكومية للشركات
+Employee documentation management|إدارة مستندات الموظفين
+Human resources support|خدمات دعم الموارد البشرية
+Saudization and Nitaqat assistance|خدمات السعودة ونطاقات
+GOSI employee registration assistance|تسجيل الموظفين في التأمينات الاجتماعية
+Work permit issuance and renewal|إصدار وتجديد رخص العمل
+Establishment file assistance|خدمات ملفات المنشآت
+Recruitment documentation coordination|تنسيق مستندات التوظيف
+Corporate compliance assistance|خدمات دعم امتثال الشركات
+Commercial and administrative case follow-up|متابعة الحالات التجارية والإدارية
+Coordination with licensed legal professionals|التنسيق مع المحامين والمستشارين القانونيين المرخصين
+Vehicle ownership transfer assistance|خدمات نقل ملكية المركبات`)},
+{n:12,p:'documentation',ic:'doc',en:'Official Documentation Services',ar:'خدمات المستندات والخطابات الرسمية',it:P(`Salary certificate preparation|إعداد شهادات الراتب
+Employment certificate preparation|إعداد شهادات العمل
+Experience certificates|إعداد شهادات الخبرة
+Employment offer letters|إعداد عروض العمل
+Authorization letters|إعداد خطابات التفويض
+No objection certificates|إعداد خطابات عدم الممانعة
+Company introduction letters|إعداد خطابات التعريف بالشركات
+Company profiles|إعداد الملفات التعريفية للشركات
+Business quotations|إعداد عروض الأسعار
+Commercial proposals|إعداد العروض التجارية
+Commercial contract drafting assistance|المساعدة في إعداد مسودات العقود التجارية
+Business agreements|إعداد مسودات الاتفاقيات
+Government request letters|إعداد خطابات الطلبات الحكومية
+Embassy letters|إعداد خطابات السفارات
+Document attestation coordination|تنسيق تصديق المستندات
+Ministry of Foreign Affairs attestation assistance|متابعة تصديقات وزارة الخارجية
+Certified translation coordination|تنسيق خدمات الترجمة المعتمدة
+Arabic and English document preparation|إعداد المستندات باللغة العربية والإنجليزية
+Document printing and scanning|طباعة ومسح المستندات ضوئياً`),
+note:['Official certificates and documents are prepared using genuine information and must be approved and issued by the authorized organization.','يتم إعداد المستندات والشهادات بناءً على بيانات صحيحة، ويتم اعتمادها وإصدارها من الجهة المخولة بذلك.']}];
+const PL=P(`Qiwa|منصة قوى
+Absher|منصة أبشر
+Muqeem|منصة مقيم
+Jawazat|المديرية العامة للجوازات
+Ministry of Human Resources|وزارة الموارد البشرية والتنمية الاجتماعية
+GOSI|التأمينات الاجتماعية
+Musaned|منصة مساند
+Ajeer|منصة أجير
+Mudad|منصة مدد
+Balady|منصة بلدي
+Ejar|منصة إيجار
+Salamah|منصة سلامة
+Saudi Business Center|المركز السعودي للأعمال
+Ministry of Commerce|وزارة التجارة
+Ministry of Investment (MISA)|وزارة الاستثمار
+Ministry of Foreign Affairs|وزارة الخارجية
+Ministry of Interior|وزارة الداخلية
+ZATCA|هيئة الزكاة والضريبة والجمارك
+Najiz administrative assistance|خدمات منصة ناجز الإدارية
+SPL National Address|العنوان الوطني سبل
+Chamber of Commerce|الغرفة التجارية
+Tamm|منصة تم
+Nusuk|منصة نسك
+Etimad|منصة اعتماد
+FAS platform assistance|خدمات منصة فال
+Transport General Authority|الهيئة العامة للنقل`);
+const W=P(`Professional and reliable assistance|خدمات مهنية وموثوقة
+Competitive service charges|أسعار خدمات تنافسية
+Transparent pricing|شفافية في الأسعار
+Confidential customer information|سرية معلومات العملاء
+Assistance with complex transactions|المساعدة في المعاملات المعقدة
+Regular application status updates|تحديثات مستمرة لحالة الطلبات
+Support for multiple nationalities|خدمات لمختلف الجنسيات
+Individual and corporate services|خدمات للأفراد والشركات
+Arabic, English, Hindi and Urdu communication|التواصل باللغة العربية والإنجليزية والهندية والأردية
+Nationwide service assistance|خدمات في جميع أنحاء المملكة`);
+const CI=P(`Jeddah|جدة
+Riyadh|الرياض
+Makkah|مكة المكرمة
+Madinah|المدينة المنورة
+Dammam|الدمام
+Al Khobar|الخبر
+Jubail|الجبيل
+Taif|الطائف
+Qassim|القصيم
+Tabuk|تبوك
+Abha|أبها`);
+
+const PG=[
+['iqama','jeddah.jpg','id','Iqama & Jawazat','الإقامة والجوازات','Iqama issuance and renewal, sponsorship transfer, final exit, exit re-entry and complex cases.','إصدار وتجديد الإقامة ونقل الكفالة والخروج النهائي والخروج والعودة والحالات المعقدة.'],
+['visa','fountain.jpg','visa','Visa Services','خدمات التأشيرات','Work, domestic worker, family, Saudi and international visa assistance.','خدمات تأشيرات العمل والعمالة المنزلية والتأشيرات العائلية والسعودية والدولية.'],
+['business','meeting.jpg','build','Business Services','خدمات الأعمال','Company formation, licensing, Chamber and Ajeer, accounting, VAT, insurance and administrative support.','تأسيس الشركات والتراخيص والغرفة التجارية وأجير والمحاسبة والضريبة والتأمين والدعم الإداري.'],
+['government','laptop.jpg','gov','Government Services','الخدمات الحكومية','Assistance with transactions on government and electronic platforms.','المساعدة في إنجاز المعاملات عبر المنصات الحكومية والإلكترونية.'],
+['documentation','docs.jpg','doc','Documentation','خدمات المستندات','Official letters, certificates, attestation and certified translation coordination.','الخطابات والشهادات الرسمية والتصديق وتنسيق الترجمة المعتمدة.']];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=t=>WA+encodeURIComponent('Hello, I need help with: '+t);
+const T=(e,a)=>`<span class="en">${e}</span><span class="ar">${a}</span>`;
+const ask='<i class="en">Ask on WhatsApp →</i><i class="ar">اسأل عبر واتساب ←</i>';
+const card=(c,i)=>`<article class="cat rv" style="--d:${(i%3)*.1}s" id="cat-${c.n}"><div class="top"><div class="ico">${svg(c.ic)}</div><div><h3>${T(c.en,c.ar)}</h3><div class="ar-t en">${c.ar}</div></div></div>
+<ul>${c.it.map((x,i)=>`<li${i>5?' class="x"':''}><a href="${wa(x[0])}" target="_blank" rel="noopener"><span>${T(esc(x[0]),esc(x[1]))}</span>${ask}</a></li>`).join('')}</ul>
+${c.it.length>6?`<button class="more" aria-expanded="false">${T('Show all '+c.it.length+' services','عرض جميع الخدمات ('+c.it.length+')')}</button>`:''}
+${c.note?`<div class="note">${T(c.note[0],c.note[1])}</div>`:''}</article>`;
+const cta=`<div class="wrap"><div><h2>${T('Your requirements. Our commitment.','متطلباتكم، التزامنا.')}</h2><p>${T('Call or WhatsApp Mohammed Abdullah: <span class="ltr">+966 54 638 4816</span>','اتصل أو راسل محمد عبدالله عبر واتساب: <span class="ltr">+966 54 638 4816</span>')}</p></div><div class="ctas"><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/966546384816"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>${T('Contact on WhatsApp','تواصل عبر واتساب')}</a><a class="btn b-navy" href="tel:+966546384816"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-ph"/></svg>${T('Call now','اتصل الآن')}</a></div></div>`;
+const hero=p=>`<div class="phero"><img src="img/${p[1]}" alt=""><div class="wrap ent"><div class="crumb"><a href="#home">${T('Home','الرئيسية')}</a> / ${T(p[3],p[4])}</div><h1>${T(p[3],p[4])}</h1><p>${T(p[5],p[6])}</p><div class="ctas"><a class="btn b-wa" target="_blank" rel="noopener" href="${wa(p[3])}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>${T('Contact on WhatsApp','تواصل عبر واتساب')}</a><a class="btn b-gold" href="tel:+966546384816">${T('Call','اتصال')}&nbsp;<span class="ltr">+966 54 638 4816</span></a></div></div></div>`;
+const body=p=>{
+  if(p[0]=='government')return `<div class="band light"><div class="wrap"><div class="sec-h rv"><span class="kick">${T('8 · Government platform services','٨ · خدمات المنصات الحكومية والإلكترونية')}</span><h2>${T('Platforms we assist with','المنصات التي نساعد فيها')}</h2></div><div class="chips">${PL.map((x,i)=>`<span class="chip rv" style="--d:${(i%8)*.05}s">${T(x[0],x[1])}</span>`).join('')}</div><small class="fine">${T('Platform names belong to their respective government entities. We are a private office and are not affiliated with them.','أسماء المنصات مملوكة للجهات الحكومية المعنية، ونحن مكتب خاص غير تابع لها.')}</small></div></div>`;
+  const cs=C.filter(c=>c.p==p[0]);
+  return cs.map((c,k)=>`<div class="band ${k%2?'ivory':'light'}"><div class="wrap"><div class="grid">${card(c,0)}</div></div></div>`).join('').replace(/<div class="grid">/g,'<div class="grid one">');};
+document.getElementById('pp').innerHTML=PG.map(p=>`<section class="page" id="p-${p[0]}">${hero(p)}<div class="band ivory"><div class="wrap"><div class="grid">${(p[0]=='government'?[]:C.filter(c=>c.p==p[0])).map(card).join('')}</div>${p[0]=='government'?'':''}</div></div>${p[0]=='government'?body(p):''}<div class="ctab"></div></section>`).join('');
+document.querySelectorAll('#p-government > .band.ivory').forEach(e=>e.remove());
+document.querySelectorAll('.ctab').forEach(e=>e.innerHTML=cta);
+document.getElementById('pcards').innerHTML=PG.map((p,i)=>{const n=p[0]=='government'?PL.length:C.filter(c=>c.p==p[0]).reduce((s,c)=>s+c.it.length,0);return `<a class="pc rv" style="--d:${i*.08}s" href="#${p[0]}"><img src="img/${p[1]}" alt="" loading="lazy"><span class="cnt">${n}+</span><div><h3>${T(p[3],p[4])}</h3><p>${T(p[5],p[6])}</p><span class="go">${T('Explore','استكشف')} <span class="arw">→</span></span></div></a>`}).join('')
+ +`<a class="pc rv" style="--d:.4s" href="#contact"><img src="img/city.jpg" alt="" loading="lazy"><div><h3>${T('Contact Us','اتصل بنا')}</h3><p>${T('Arabic, English, Hindi and Urdu communication.','التواصل باللغة العربية والإنجليزية والهندية والأردية.')}</p><span class="go">${T('Get in touch','تواصل معنا')} <span class="arw">→</span></span></div></a>`;
+document.getElementById('glass').innerHTML=PG.map(p=>`<a href="#${p[0]}"><span class="gi">${svg(p[2])}</span><span><b>${T(p[3],p[4])}</b></span><span class="arw">→</span></a>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const c=b.closest('.cat');const o=c.classList.toggle('open');const n=c.querySelectorAll('li').length;b.setAttribute('aria-expanded',o);b.querySelector('.en').textContent=o?'Show fewer':'Show all '+n+' services';b.querySelector('.ar').textContent=o?'عرض أقل':'عرض جميع الخدمات ('+n+')'});
+document.querySelectorAll('.whyg').forEach(g=>g.innerHTML=W.map((x,i)=>`<div class="w rv" style="--d:${(i%5)*.06}s">${svg('check')}<span>${T(x[0],x[1])}</span></div>`).join(''));
+document.querySelectorAll('.cities').forEach(g=>g.innerHTML=CI.map((x,i)=>`<span class="rv${i?'':' hq'}" style="--d:${i*.04}s">${T(x[0],x[1])}</span>`).join(''));
+const srt=C.slice().sort((a,b)=>a.n-b.n);
+document.getElementById('fl1').innerHTML=[['home','Home','الرئيسية'],['about','About Us','من نحن'],...PG.map(p=>[p[0],p[3],p[4]]),['contact','Contact Us','اتصل بنا']].map(x=>`<li><a href="#${x[0]}">${T(x[1],x[2])}</a></li>`).join('');
+document.getElementById('fl2').innerHTML=srt.map(c=>`<li><a href="#${c.p}">${T(c.en,c.ar)}</a></li>`).join('');
+const fs=document.getElementById('fs');
+const fillSel=()=>{const ar=document.documentElement.lang=='ar';const v=fs.value;fs.innerHTML=srt.map(c=>`<optgroup label="${esc(ar?c.ar:c.en)}">${c.it.map(x=>`<option value="${esc(x[0])}">${esc(ar?x[1]:x[0])}</option>`).join('')}</optgroup>`).join('');if(v)fs.value=v};
+
+document.getElementById('mq').innerHTML=[0,1].map(()=>PL.map(x=>`<span>${T(x[0],x[1])}</span>`).join('')).join('');
+const WHO=[['id','Individuals & expatriates','الأفراد والمقيمون','Iqama, sponsorship transfer, exit re-entry, final exit and status correction.','الإقامة ونقل الكفالة والخروج والعودة والخروج النهائي وتصحيح الأوضاع.'],
+['fam','Families','العائلات','Family visit visas, extensions, dependents and family medical insurance.','تأشيرات الزيارة العائلية وتمديدها والتابعون والتأمين الطبي.'],
+['brief','Businessmen & investors','رجال الأعمال والمستثمرون','Company formation, MISA foreign investment and commercial registration.','تأسيس الشركات والاستثمار الأجنبي والسجل التجاري.'],
+['build','Establishments, companies & factories','المؤسسات والشركات والمصانع','Work visas, work permits, Balady licensing, Chamber, Ajeer and PRO support.','تأشيرات ورخص العمل وتراخيص البلدية والغرفة التجارية وأجير وخدمات التعقيب.']];
+document.getElementById('who').innerHTML=WHO.map((x,i)=>`<div class="wc rv" style="--d:${i*.1}s"><div class="ico">${svg(x[0])}</div><h3>${T(x[1],x[2])}</h3><p>${T(x[3],x[4])}</p></div>`).join('');
+const NS=[[14,'','Service categories','فئة خدمات'],[C.reduce((a,c)=>a+c.it.length,0),'+','Services listed','خدمة'],[PL.length,'','Government platforms','منصة حكومية'],[CI.length,'','Cities served','مدينة نخدمها'],[4,'','Languages','لغات']];
+document.getElementById('stats').innerHTML=NS.map((x,i)=>`<div class="st rv" style="--d:${i*.08}s"><b data-to="${x[0]}" data-s="${x[1]}">0</b><span>${T(x[2],x[3])}</span></div>`).join('');
+const STEP=[['i-wa','Contact us','تواصل معنا','Call or WhatsApp us in Arabic, English, Hindi or Urdu.','اتصل أو راسلنا عبر واتساب بالعربية أو الإنجليزية أو الهندية أو الأردية.','chat'],
+['doc','Share your documents','أرسل مستنداتك','Each case is reviewed individually according to applicable regulations.','تتم دراسة كل حالة بشكل مستقل وفق الأنظمة المعمول بها.'],
+['gov','We process & follow up','ننجز ونتابع','Through authorized channels, with regular application status updates.','عبر القنوات المعتمدة مع تحديثات مستمرة لحالة الطلب.'],
+['check','Transaction completed','إنجاز المعاملة','You receive your documents once the relevant authority approves.','تستلم مستنداتك بعد موافقة الجهة المختصة.']];
+I.chat='<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8 11h8M8 14h5"/>';
+document.getElementById('steps').innerHTML=STEP.map((x,i)=>`<div class="step rv" style="--d:${i*.15}s"><div class="n">${svg(x[5]||x[0])}</div><small>${T('Step '+(i+1),'الخطوة '+(i+1))}</small><h3>${T(x[1],x[2])}</h3><p>${T(x[3],x[4])}</p></div>`).join('');
+document.getElementById('steps').classList.add('rv');
+const POP=[[1,6,'id'],[1,1,'id'],[4,6,'exit'],[4,0,'exit'],[3,1,'fam'],[6,0,'visa'],[9,0,'build'],[11,11,'hand']];
+document.getElementById('pop').innerHTML=POP.map((x,i)=>{const it=C.find(c=>c.n==x[0]).it[x[1]];return `<a class="pp rv" style="--d:${(i%4)*.07}s" href="${wa(it[0])}" target="_blank" rel="noopener"><span class="ico">${svg(x[2])}</span><span><b>${T(esc(it[0]),esc(it[1]))}</b><small>${T('Ask on WhatsApp →','اسأل عبر واتساب ←')}</small></span></a>`}).join('');
+const FQ=[['Do you guarantee government or embassy approval?','هل تضمنون موافقة الجهات الحكومية أو السفارات؟','No. All services are subject to applicable laws, customer eligibility, required documentation and approval from the relevant authorities. We do not guarantee government or embassy approvals.','لا. تخضع جميع الخدمات للأنظمة المعمول بها وأهلية العميل والمستندات المطلوبة وموافقة الجهات المختصة، ولا نضمن موافقات الجهات الحكومية أو السفارات.'],
+['What are your fees?','ما هي الرسوم؟','Government fees, third-party fees and office service charges may vary by case. We keep our pricing transparent and competitive. Contact us for your case.','قد تختلف الرسوم الحكومية ورسوم الجهات الخارجية وأتعاب المكتب حسب الحالة، ونلتزم بالشفافية والأسعار التنافسية. تواصل معنا لمعرفة تفاصيل حالتك.'],
+['How much is the work permit fee for sponsorship transfer?','كم رسوم رخصة العمل عند نقل الكفالة؟','The basic Ministry of Labor work permit fee is SAR 100 for eligible cases. Financial levies and other government charges may apply.','رسوم رخصة العمل الأساسية 100 ريال للحالات المستوفية للشروط، وقد تضاف رسوم المقابل المالي والرسوم الحكومية الأخرى.'],
+['Can you help with Huroob or expired Iqama cases?','هل تساعدون في حالات بلاغ التغيب أو الإقامة المنتهية؟','Yes. We assist with Huroob status review, expired Iqama and status correction. All cases are reviewed individually according to applicable government regulations.','نعم، نساعد في مراجعة بلاغات التغيب ومعالجة الإقامات المنتهية وتصحيح الأوضاع، وتتم دراسة كل حالة بشكل مستقل وفق الأنظمة المعمول بها.'],
+['Which languages do you speak?','ما اللغات التي تتحدثونها؟','Arabic, English, Hindi and Urdu.','العربية والإنجليزية والهندية والأردية.'],
+['Which cities do you serve?','ما المدن التي تخدمونها؟','Jeddah, Riyadh, Makkah, Madinah, Dammam, Al Khobar, Jubail, Taif, Qassim, Tabuk, Abha and all regions of Saudi Arabia.','جدة والرياض ومكة المكرمة والمدينة المنورة والدمام والخبر والجبيل والطائف والقصيم وتبوك وأبها وجميع مناطق المملكة.']];
+document.getElementById('faq').innerHTML=FQ.map((x,i)=>`<details class="rv" style="--d:${i*.06}s"${i?'':' open'}><summary>${T(x[0],x[1])}</summary><p>${T(x[2],x[3])}</p></details>`).join('');
+const countUp=el=>{const to=+el.dataset.to,s=el.dataset.s,t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+(k==1?s:'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+/* reveal */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('b[data-to]');if(b)countUp(b);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+const watch=root=>root.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'));
+/* routing */
+const PAGES=['home','about','iqama','visa','business','government','documentation','contact'];
+const route=()=>{let h=location.hash.slice(1);if(!PAGES.includes(h))h='home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id=='p-'+h));
+  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));
+  window.scrollTo(0,0);const pg=document.getElementById('p-'+h);
+  pg.querySelectorAll('.phero img').forEach(i=>{i.style.animation='none';i.offsetWidth;i.style.animation=''});
+  watch(pg);const v=document.getElementById('hv');if(v){if(h=='home'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});else v.pause()}};
+addEventListener('hashchange',route);
+/* search */
+const ALL=C.flatMap(c=>c.it.map(x=>({en:x[0],ar:x[1],c})));
+const q=document.getElementById('q'),res=document.getElementById('res');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<2){res.classList.remove('on');return}
+const ar=document.documentElement.lang=='ar';const m=ALL.filter(x=>(x.en+' '+x.ar+' '+x.c.en).toLowerCase().includes(v)).slice(0,12);
+res.innerHTML=m.length?m.map(x=>`<a href="${wa(x.en)}" target="_blank" rel="noopener"><span>${esc(ar?x.ar:x.en)}</span><small>${esc(ar?x.c.ar:x.c.en)}</small></a>`).join(''):`<p>${ar?'لا توجد نتائج — تواصل معنا عبر واتساب':'No match — ask us on WhatsApp'}</p>`;res.classList.add('on')});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.classList.remove('on')});
+/* language */
+const setL=l=>{const h=document.documentElement;h.lang=l;h.dir=l=='ar'?'rtl':'ltr';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));q.placeholder=l=='ar'?'ابحث عن خدمة: تجديد إقامة، خروج وعودة، زيارة عائلية…':'Search services: iqama renewal, exit re-entry, family visit…';fillSel();try{localStorage.setItem('cgt-lang',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+let saved='en';try{saved=localStorage.getItem('cgt-lang')||'en'}catch(e){}setL(saved);
+/* header + menu */
+const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>40),{passive:true});
+const nav=document.getElementById('nav'),mt=document.querySelector('.menu-t');
+mt.addEventListener('click',()=>{const o=nav.classList.toggle('open');mt.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mt.setAttribute('aria-expanded',false)}});
+/* form */
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim(),m=document.getElementById('fmsg'),ar=document.documentElement.lang=='ar';
+if(!n||!p){m.style.color='#c0392b';m.textContent=ar?'يرجى إدخال الاسم ورقم الجوال.':'Please enter your name and mobile number.';return}
+const t=`Name: ${n}\nMobile: ${p}\nService: ${fs.value}\nLanguage: ${document.getElementById('fl').value}\n${document.getElementById('fm').value.trim()}`;
+const u=WA+encodeURIComponent(t);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+m.style.color='';m.innerHTML=(ar?'إن لم يفتح واتساب، ':'If WhatsApp did not open, ')+`<a href="${u}" target="_blank" rel="noopener">${ar?'اضغط هنا':'tap here'}</a>.`});
+route();
+setTimeout(()=>document.querySelectorAll('.page.on .rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1500);
+}
+</script>
+</body>
+</html>
